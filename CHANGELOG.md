@@ -2,6 +2,14 @@
 
 All notable changes to `aichadigital/laravel-mustache-resolver` will be documented in this file.
 
+## [Unreleased]
+
+## [3.1.0] - 2026-12-11
+
+### Changed
+
+- **Laravel 12 and PHP 8.2 are no longer supported: the package now requires `illuminate/contracts` and `illuminate/support` `^13.46`, `php` `^8.3` and `orchestra/testbench` `^11.0`, and the Laravel 12 and PHP 8.2 jobs are removed from the CI matrix.** Reason: advisory PKSA-t3j2-z489-s8s7 (GHSA-4829-mfp9-g3rr, operator injection in `whereRelation()`, `wherePivot()` and `whereNot()`) affects every `laravel/framework` release below 13.46.0 and has no fix on the 12.x line, so Composer 2.11 no longer resolves any Laravel 12 release; PHP 8.2 was only reachable through Laravel 12. Applications still on Laravel 12 keep resolving the last 3.x release with Laravel 12 support (3.0.0), which stays published unchanged. The 2.x maintenance line is not touched by this change. (AID-2550)
+
 ## [3.0.0] - 2026-08-03
 
 Security major. The protections v2.1 introduced in `report` mode become the enforced default, and every fail-open path found while hardening them is closed. **Read [UPGRADE-3.md](UPGRADE-3.md) before updating** — it ships in the dist and covers each break with before/after, the observation procedure on 2.x, verification and rollback.
