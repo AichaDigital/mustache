@@ -6,13 +6,10 @@
 #
 # El repo se llama `mustache`; el paquete, `aichadigital/laravel-mustache-resolver`.
 #
-# Este paquete tiene el suelo de PHP más bajo de la umbrela (`php: ^8.2`), así que
-# la matriz cubre 8.2, 8.3 y 8.4 — y por eso existe el tag `aichadigital/laravel-ci:8.2`.
-# Probar solo las versiones altas dejaría sin red a un consumidor en 8.2 con el
-# pipeline igual de verde.
-#
-# La combinación 8.2 + Laravel 13 está EXCLUIDA, como en el original: Laravel 13
-# no soporta 8.2. Son 5 jobs, no 6.
+# Laravel 12 retirado (AID-2550): PKSA-t3j2-z489-s8s7 no tiene corrección en
+# 12.x y Composer 2.11 ya no resuelve ninguna 12.x. Con él cae PHP 8.2, que solo
+# soportaba Laravel 12: el suelo pasa a `php: ^8.3` y la matriz son 2 jobs
+# (8.3 y 8.4 sobre Laravel 13).
 #
 # Diferencias con otros paquetes de la umbrela, para quien venga de leerlos:
 #
@@ -138,15 +135,10 @@ pest:
   # principio se mantiene: un job de calidad en rojo no debe ocultar el resultado
   # de los tests. Verificado con un advisory plantado a propósito (pipeline
   # #6938): `audit` en rojo y esta matriz ejecutándose entera. Efecto colateral
-  # asumido a cambio: un fallo de `pint` o `phpstan` ya no aborta estos 5 jobs.
+  # asumido a cambio: un fallo de `pint` o `phpstan` ya no aborta estos jobs.
   needs: []
   parallel:
     matrix:
-      # Laravel 12 admite 8.2; Laravel 13 no — de ahí el exclude del original,
-      # que aquí se expresa simplemente no listando esa combinación.
-      - PHP_VERSION: ["8.2", "8.3", "8.4"]
-        LARAVEL: "12.*"
-        TESTBENCH: "10.*"
       - PHP_VERSION: ["8.3", "8.4"]
         LARAVEL: "13.*"
         TESTBENCH: "11.*"

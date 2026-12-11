@@ -6,7 +6,7 @@
 [![Coverage](https://gitlab.castris.com/aichadigital/mustache/badges/main/coverage.svg?style=flat-square)](https://gitlab.castris.com/aichadigital/mustache/-/pipelines)
 [![PHPStan level 8](https://img.shields.io/badge/PHPStan-level%208-brightgreen.svg?style=flat-square&logo=php)](https://phpstan.org/)
 [![PHP Version](https://img.shields.io/packagist/php-v/aichadigital/laravel-mustache-resolver.svg?style=flat-square&logo=php)](https://packagist.org/packages/aichadigital/laravel-mustache-resolver)
-[![Laravel Version](https://img.shields.io/badge/Laravel-12.x%20%7C%2013.x-red.svg?style=flat-square&logo=laravel)](https://laravel.com)
+[![Laravel Version](https://img.shields.io/badge/Laravel-13.46%2B-red.svg?style=flat-square&logo=laravel)](https://laravel.com)
 [![License](https://img.shields.io/packagist/l/aichadigital/laravel-mustache-resolver.svg?style=flat-square)](https://packagist.org/packages/aichadigital/laravel-mustache-resolver)
 <!-- AI-BADGES:END -->
 
@@ -32,7 +32,7 @@ A framework-agnostic, fully testable, SOLID-compliant mustache template resolver
 
 | Package version | PHP            | Laravel        | Security default | Status              |
 |-----------------|----------------|----------------|------------------|---------------------|
-| 3.x             | 8.2, 8.3, 8.4 | 12.x, 13.x    | `enforce`        | Active development  |
+| 3.x             | 8.3, 8.4      | 13.46+ (3.0.x: 12.x, 13.x) | `enforce`        | Active development  |
 | 2.x             | 8.2, 8.3, 8.4 | 12.x, 13.x    | `report`         | New vulnerabilities (high, or any severity on template data exposure) + Laravel compatibility until **2027-02-03** (see [UPGRADE-3.md](UPGRADE-3.md)) |
 | 1.x             | 8.2, 8.3, 8.4 | 10.x, 11.x, 12.x | none          | End of life         |
 
@@ -40,8 +40,8 @@ A framework-agnostic, fully testable, SOLID-compliant mustache template resolver
 
 ## Requirements
 
-- PHP 8.2+
-- Laravel 12.x or 13.x (optional)
+- PHP 8.3+
+- Laravel 13.46 or later (optional; Laravel 12 dropped, see CHANGELOG)
 
 ## Installation
 
